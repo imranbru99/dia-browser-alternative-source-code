@@ -28,6 +28,7 @@ const schema = `
 CREATE TABLE IF NOT EXISTS pages(id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id INTEGER NOT NULL, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, url TEXT NOT NULL, host TEXT NOT NULL, title TEXT NOT NULL, text TEXT NOT NULL, words INTEGER NOT NULL, shared INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, UNIQUE(workspace_id,user_id,url));
 CREATE INDEX IF NOT EXISTS ix_pages ON pages(workspace_id,user_id,updated_at);
 CREATE VIRTUAL TABLE IF NOT EXISTS passages USING fts5(text, title, page_id UNINDEXED, tokenize='porter unicode61 remove_diacritics 2');
+INSERT INTO passages(passages,rank) VALUES('secure-delete',1);
 CREATE TRIGGER IF NOT EXISTS pages_gone AFTER DELETE ON pages BEGIN DELETE FROM passages WHERE rowid BETWEEN old.id*10000 AND old.id*10000+9999; END;
 CREATE TABLE IF NOT EXISTS marks(id INTEGER PRIMARY KEY AUTOINCREMENT, page_id INTEGER NOT NULL REFERENCES pages(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, text TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS ix_marks ON marks(user_id,page_id);
