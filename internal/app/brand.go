@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/pages", Label: "Pages", Icon: "book", Min: "viewer"}, {Href: "/app/sessions", Label: "Sessions", Icon: "folder", Min: "viewer"}, {Href: "/app/marks", Label: "Highlights", Icon: "file", Min: "viewer"}, {Href: "/app/questions", Label: "Questions", Icon: "clock", Min: "viewer"}, {Href: "/app/skills", Label: "Skills", Icon: "bolt", Min: "viewer"}, {Href: "/app/blocked", Label: "Blocked sites", Icon: "shield", Min: "viewer"}, {Href: "/app/connect", Label: "Connect", Icon: "plug", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"questions": "questions"},
+	Metrics: map[string]string{"questions": "questions"},
+	Post: platform.Post{Title: "Close the tabs, keep the pages", Summary: "Why forty open tabs are a poor memory.",
+		Body: "An open tab is a promise to read something later. After the first ten, nobody remembers what the promises were.\n\nGo through the row once and ask of each tab whether you would look for it again next month. If yes, keep the page with a highlight on the sentence that mattered. If no, close it. The highlight is the useful part, because it tells you later why the page was worth keeping.\n\nCasement keeps a readable copy, so the page is still there when the site changes. It saves only what you decide to save."},
 	About:     []string{"Most of us read ten tabs to answer one question, and remember none of them a week later.", "Casement keeps the few pages you decide to keep, on a server that belongs to you, and leaves your browser alone."},
 	DocsIntro: "Save pages from other tools and ask questions across them.",
 }
