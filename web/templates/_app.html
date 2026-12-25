@@ -1,0 +1,6 @@
+{{define "extradocs"}}<h2>Save a page</h2><pre>curl -X POST {{.Base}}/api/v1/pages \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"url": "https://example.com/article"}'</pre><p>The server reads the page itself. Send <code>title</code> and <code>text</code> as well when you already have them. A page with the same address is renewed.</p><h2>Ask across pages</h2><pre>curl -X POST {{.Base}}/api/v1/ask \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"question": "Which one is cheaper?", "pages": [12, 15]}'</pre><p>The reply contains <code>answer</code>, <code>thread</code> and <code>tabs</code>. A number like <code>[1]</code> in the answer belongs to the tab with that number. Send <code>skill</code> to run a saved command, or <code>thread</code> to ask a follow-up.</p><p><code>GET /api/v1/pages</code> lists pages, and searches them with <code>?q=</code>. <code>GET /api/v1/pages/{id}</code> returns the full text. A key sees what the person who created it sees.</p><h2>Extension keys</h2><p>Keys that start with <code>csm_</code> belong to the browser extension. They can add pages and sessions under <code>/api/v1/clip/</code> and open nothing else.</p>{{end}}
+{{define "search"}}<form class="row find"><input name="q" value="{{.Q}}" placeholder="Search" aria-label="Search" type="search"><button class="btn ghost">Search</button></form>{{end}}

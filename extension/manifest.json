@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Casement",
+  "version": "1.0.0",
+  "description": "Send the page, selection or open tabs you choose to your own Casement server.",
+  "minimum_chrome_version": "102",
+  "homepage_url": "https://github.com/imranbru99/dia-browser-alternative-source-code",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Send to Casement" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_permissions": ["tabs"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"]
+}

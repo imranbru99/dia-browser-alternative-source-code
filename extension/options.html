@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Casement connection</title><link rel="stylesheet" href="style.css"></head>
+<body class="options">
+<h1>Connect to your server</h1>
+<p>Create a connection key in Casement under Connect. The key can add pages, highlights and tabs to your account. It cannot read them.</p>
+<form>
+<label for="server">Server address</label><input id="server" name="server" type="url" required placeholder="https://casement.example.com">
+<label for="key">Connection key</label><input id="key" name="key" type="password" required autocomplete="off">
+<button class="main">Connect</button>
+</form>
+<p id="status" role="status"></p>
+<script type="module" src="options.js"></script>
+</body>
+</html>
